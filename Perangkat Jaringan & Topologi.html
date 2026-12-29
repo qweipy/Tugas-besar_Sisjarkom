@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perangkat Jaringan &amp; Topologi</title>
+<meta name="claude:search" content="Presentasi interaktif 16:9 berbahasa Indonesia tentang perangkat jaringan, topologi, media transmisi, dan kabel UTP. Bergaya dashboard pixel art dengan menu samping, popup, dan kuis lima soal.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#E8F5FF;--navy:#0B4F9C;--pink:#F7B2EC;--ungu:#8E3FD6;--mint:#A8F08A;--kuning:#FFE45C;--ink:#132a4a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#06284f}
+#s{position:absolute;left:50%;top:50%;width:1280px;height:720px;display:flex;background:var(--bg);color:var(--ink);font:16px/1.4 'Nunito Sans',system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,.f{font-family:'Pixelify Sans',monospace;line-height:1.15}
+h1{font-size:44px}h2{font-size:30px}h3{font-size:21px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:#fff}
+button:focus-visible,[contenteditable]:focus{outline:3px solid var(--ungu)}
+nav{width:218px;background:var(--navy);padding:18px 0 0 18px;display:flex;flex-direction:column;gap:8px}
+nav .av{width:86px;height:86px;border-radius:50%;background:var(--kuning);align-self:center;margin:0 18px 14px 0;display:grid;place-items:center}
+nav button{background:none;color:#fff;text-align:left;padding:14px 20px;border-radius:28px 0 0 28px;font:700 20px 'Pixelify Sans',monospace;position:relative;transition:.2s}
+nav button:hover{background:#ffffff26}
+nav button.on{background:var(--bg);color:var(--navy)}
+nav .on:before,nav .on:after{content:"";position:absolute;right:0;width:24px;height:24px}
+nav .on:before{top:-24px;background:radial-gradient(circle at 0 0,transparent 24px,var(--bg) 24px)}
+nav .on:after{bottom:-24px;background:radial-gradient(circle at 0 100%,transparent 24px,var(--bg) 24px)}
+main{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+#p{flex:1;min-height:0;display:grid;gap:12px;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateX(14px)}}
+.b{background:#fff;border-radius:20px;padding:16px;min-height:0;text-align:left}
+button.b,.t{transition:transform .2s,box-shadow .2s}
+button.b:hover,.t:hover{transform:translateY(-3px);box-shadow:0 6px 0 #0b4f9c33}
+.pink{background:var(--pink)}.mint{background:var(--mint)}.kuning{background:var(--kuning)}.ungu{background:var(--ungu);color:#fff}
+.c{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}.col>*{flex:1}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.t{border-radius:18px;font:700 20px 'Pixelify Sans',monospace;padding:10px}
+.t.on{background:var(--navy);color:#fff}
+.sky{background:linear-gradient(#8fd3ff,#d6f1ff);position:relative;overflow:hidden;border-radius:20px}
+.sky .city{position:absolute;left:0;bottom:0;width:100%;height:42%}
+.sky .txt{position:absolute;inset:18px 0 auto;text-align:center}
+.side{grid-template-columns:200px 1fr}
+ul{padding-left:18px}
+.foot{display:flex;justify-content:space-between;align-items:center;height:38px}
+.foot button{background:var(--navy);color:#fff;border-radius:20px;padding:7px 24px;font-weight:800}
+.foot button:disabled{opacity:.3}
+#m{position:absolute;inset:0;background:#06284fb0;display:none;place-items:center;z-index:5}
+#m>div{background:#fff;border-radius:22px;padding:24px;width:680px;max-height:660px;overflow:auto;animation:in .25s}
+.w{display:flex;gap:5px;margin:8px 0}.w span{flex:1;height:100px;border:2px solid #333;border-radius:6px;display:flex;align-items:flex-end;justify-content:center;font-size:11px;font-weight:800}
+.w b{background:#fff;width:100%;text-align:center}
+svg{display:block;shape-rendering:crispEdges}.jalan{animation:jalan 10s linear infinite}.jalan svg{animation:lompat .3s steps(2) infinite alternate}
+@keyframes jalan{0%,100%{left:4%;transform:scaleX(1)}49.9%{transform:scaleX(1)}50%{left:82%;transform:scaleX(-1)}99.9%{transform:scaleX(-1)}}
+@keyframes lompat{to{transform:translateY(-7px)}}.d{shape-rendering:auto;cursor:pointer;width:100%;height:100%}
+.d g:hover circle{fill:var(--pink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="s"><nav></nav><main><div id="p"></div><div class="foot"><button id="back">Kembali</button><span id="no"></span><button id="next">Lanjut</button></div></main><div id="m"><div role="dialog" aria-modal="true"><div id="mb"></div><button id="x" class="t kuning">Tutup</button></div></div></div>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const C={k:'#132a4a',y:'#FFE45C',s:'#ffcf9e',b:'#0B4F9C',w:'#fff',g:'#8b9bb4',p:'#8E3FD6',m:'#43b649',r:'#e5484d',c:'#5ec8f2'};
+const A={tek:'...yyyy...|..yyyyyy..|.yyyyyyyy.|..sksskss.|..ssssss..|...srrs...|..bbbbbb..|.bbbyybbb.|s.bbbbbb.s|..bb..bb..|..kk..kk..',
+pc:'kkkkkkkkkk|kcccccccck|kcwwccccck|kcccccccck|kkkkkkkkkk|....gg....|..gggggg..',
+cab:'......kkk.|.....kwwwk|.....kyyyk|......kkk.|......bb..|.....bb...|..bbbb....|.bb.......|.b........',
+wifi:'..bbbbbb..|.b......b.|b..bbbb..b|..b....b..|....bb....|...b..b...|....bb....',
+tool:'rr......rr|.rr....rr.|..rr..rr..|...rrrr...|....kk....|...gggg...|..gg..gg..|.gg....gg.',
+sw:'kkkkkkkkkk|kbbbbbbbbk|kbmbmbmbbk|kbbbbbbbbk|kykykykybk|kkkkkkkkkk',
+rt:'.k......k.|.k......k.|.k......k.|kkkkkkkkkk|kppppppppk|kpmpmpmpgk|kkkkkkkkkk',
+globe:'...kkkk...|..kcmmck..|.kmmccccck|.kmmmccmck|.kccmccmmk|..kccccmk.|...kkkk...',
+cloud:'....www...|..wwwwww..|.wwwwwwww.|wwwwwwwwww|.wwwwwwww.'};
+const px=(n,w=64)=>{const r=A[n].split('|');return `<svg width="${w}" height="${w*r.length/10}" viewBox="0 0 10 ${r.length}" aria-hidden="true">${r.map((l,y)=>[...l].map((c,x)=>C[c]?`<rect x="${x}" y="${y}" width="1.03" height="1.03" fill="${C[c]}"/>`:'').join('')).join('')}</svg>`};
+const city=`<svg class="city" viewBox="0 0 400 100" preserveAspectRatio="none">${[60,85,45,95,70,55,90,65,80,50].map((h,i)=>`<rect x="${i*40}" y="${100-h}" width="36" height="${h}" fill="${['#0B4F9C','#8E3FD6','#2f7fd1'][i%3]}"/>`+[0,1,2].map(j=>`<path fill="#FFE45C" d="M${i*40+7} ${108-h+j*14}h7v6h-7zM${i*40+22} ${108-h+j*14}h7v6h-7z"/>`).join('')).join('')}<rect y="94" width="400" height="6" fill="#43b649"/></svg>`;
+const banner=(t,sub,cls='')=>`<div class="sky">${city}<div style="position:absolute;left:14px;top:120px">${px('cloud',70)}</div><div style="position:absolute;right:20px;top:14px">${px('cloud',55)}</div><div class="txt"><h1>${t}</h1><b>${sub}</b></div><div class="${cls}" style="position:absolute;bottom:8px;left:42%">${px('tek',90)}</div></div>`;
+const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const pop=h=>{$('#mb').innerHTML=h;$('#m').style.display='grid';$('#x').focus()};
+const close=()=>$('#m').style.display='none';
+const btns=(a,k='kuning')=>`<div class="col">${a.map((x,i)=>`<button class="t ${k}" data-i="${i}">${x}</button>`).join('')}</div>`;
+const pick=(fn)=>{$$('#p .t[data-i]').forEach(b=>b.onclick=()=>{$$('#p .t').forEach(q=>q.classList.toggle('on',q==b));fn(+b.dataset.i)})};
+const clicks=(q,fn)=>$$(q).forEach((e,i)=>e.onclick=()=>fn(i));
+
+const WN={ph:'putih-hijau',h:'hijau',po:'putih-oranye',o:'oranye',b:'biru',pb:'putih-biru',pc:'putih-cokelat',c:'cokelat'},WC={h:'#27a844',o:'#ff8a1f',b:'#2563eb',c:'#8a5a2b'};
+const wires=s=>'<div class="w">'+s.split(' ').map((k,i)=>{const c=WC[k.slice(-1)];return `<span style="background:${k.length>1?`repeating-linear-gradient(135deg,#fff 0 7px,${c} 7px 13px)`:c}"><b>${i+1}<br>${WN[k].replace('-','<br>')}</b></span>`}).join('')+'</div>';
+const TA='ph h po b pb o pc c',TB='po o ph b pb h pc c';
+
+const tujuan=[['Jaringan dan topologi','Membedakan jaringan kabel dan nirkabel, serta mengenali bentuk hubungan antarkomputer.'],['Media dan kabel','Memilih media transmisi dan susunan kabel UTP yang tepat.'],['Alat dan alur data','Mengenal peralatan jaringan dan perjalanan data di internet.']];
+const topo=[['Bus','Semua node menempel pada satu kabel utama (coaxial) dengan terminator di kedua ujung.',['Hemat kabel','Mudah dipasang'],['Kabel utama putus, jaringan lumpuh','Rawan tabrakan data'],[[60,70],[170,210],[280,70],[390,210]],'','Sinyal merambat ke dua arah dan diserap terminator.'],
+['Star','Tiap komputer terhubung ke konsentrator (hub atau switch) dengan kabel UTP.',['Gangguan mudah dilacak','Satu kabel putus, lainnya tetap jalan'],['Konsentrator mati, semua terputus','Butuh lebih banyak kabel'],[[225,140],[225,35],[390,140],[225,245],[60,140]],'01 02 03 04','Titik tengah adalah konsentrator: bagian paling kritis.'],
+['Ring','Node tersambung melingkar dan data diteruskan dari node ke node.',['Aliran data teratur','Dual ring punya jalur cadangan'],['Pada single ring, satu titik putus mengganggu semua','Menambah node perlu memutus lingkaran'],[[225,35],[380,140],[225,245],[70,140]],'01 12 23 30','Data lewat bergiliran melalui tiap node.'],
+['Mesh','Node saling terhubung lewat banyak jalur. Pada full mesh, semua pasangan terhubung.',['Sangat andal','Banyak jalur alternatif'],['Kabel dan port boros','Konfigurasi rumit'],[[225,30],[380,115],[320,245],[130,245],[70,115]],'01 02 03 04 12 13 14 23 24 34','Full mesh butuh n(n−1)/2 sambungan; 5 node = 10.']];
+const media=[['Coaxial','cab','Inti tembaga berpelindung anyaman.',['RG-58, konektor BNC-T, dan terminator','10BASE2 maks. 185 m; 10BASE5 maks. 500 m','Speed 10–100 Mbps, biaya murah']],
+['UTP','cab','Pasangan kabel dipilin tanpa pelindung.',['Konektor RJ-45 (8P8C)','Maks. 100 m per segmen','Paling umum di LAN bertopologi star']],
+['STP','cab','Pasangan dipilin dengan pelindung.',['Lebih tahan interferensi daripada UTP','Contoh: 1000BASE-CX, maks. 25 m']],
+['Fiber Optic','globe','Data dikirim sebagai cahaya.',['<b>Single-mode:</b> inti 8–10 mikron, sumber laser, jarak sangat jauh','<b>Multimode:</b> inti 50/62,5 mikron, umumnya LED, jarak lebih pendek','Kebal gangguan elektromagnetik, bit error rate kecil','Hindari tekukan (microbend, macrobend) agar cahaya tidak bocor','Sambungan: fusi (loss &lt; 0,1 dB) atau mekanik (sementara)']]];
+const utp=[['Straight','pink','Beda jenis perangkat',li(['PC ke switch atau hub','Switch ke router'])+'<p>Kedua ujung memakai standar yang sama, misalnya T568B.</p>'+wires(TB)+wires(TB)],
+['Crossover','mint','Perangkat sejenis',li(['PC ke PC, switch ke switch, hub ke hub','Switch ke hub, PC ke router'])+'<p>Ujung A T568A, ujung B T568B. Perangkat modern umumnya mendukung Auto MDI-X.</p>'+wires(TA)+wires(TB)],
+['Rollover','kuning','Konfigurasi lewat console',li(['PC ke port console router atau switch','Urutan dibalik: pin 1↔8, 2↔7, 3↔6, 4↔5','Di PC bisa memakai adaptor RJ-45 ke DB-9'])+wires(TB)+wires('c pc h pb b ph o po')],
+['T568A/B','ungu','Urutan warna pin 1–8','<h3>T568A</h3>'+wires(TA)+'<h3>T568B</h3>'+wires(TB)]];
+const alat=[['Crimping Tool','tool','cab','Menjepit konektor RJ-45 ke kabel. Ditemani diagonal cutter untuk memotong dan stripper untuk mengupas.'],['LAN Tester','pc','cab','Mengecek sambungan pin 1–8. Lampu yang menyala berurutan di kedua unit menandakan kabel straight benar.'],['Switch','sw','pc','Menghubungkan perangkat dalam satu LAN dan meneruskan frame ke port tujuan berdasarkan alamat MAC.'],['Router','rt','globe','Menghubungkan jaringan yang berbeda dan memilih jalur paket berdasarkan alamat IP.']];
+const step=[['Kupas','cab','Kupas jaket luar sekitar 2–3 cm tanpa melukai isolasi kawat.'],['Urutkan','tek','Luruskan 8 kawat sesuai T568A atau T568B, lalu potong rata.'],['Crimp','tool','Masukkan sampai mentok ke RJ-45 (klip di bawah), pastikan jaket ikut masuk, lalu jepit.'],['Tes','pc','Ulangi di ujung lain, lalu uji dengan LAN tester.']];
+const online=[['Publikasi ke server cloud','Berkas situs diunggah ke server cloud yang menyala terus dan punya alamat IP.'],['Permintaan lewat router, ISP, DNS','Permintaan browser keluar lewat router dan ISP. DNS menerjemahkan nama domain menjadi alamat IP server.'],['Data kembali sebagai paket TCP/IP melalui HTTPS','Server membalas dalam paket-paket TCP/IP. HTTPS mengenkripsi isinya, lalu browser menyusunnya menjadi halaman.']];
+const quiz=[['Panjang maksimum segmen 10BASE2?',['100 m','185 m','500 m','25 m'],1,'10BASE2 maks. 185 m.'],['Kabel untuk PC ke PC?',['Straight','Rollover','Crossover','Coaxial'],2,'Perangkat sejenis memakai crossover.'],['Warna pin 1 pada T568B?',['Putih-hijau','Putih-oranye','Biru','Cokelat'],1,'T568B diawali putih-oranye.'],['Topologi yang berpusat pada switch?',['Bus','Ring','Mesh','Star'],3,'Itu ciri topologi star.'],['Diameter inti single-mode?',['8–10 mikron','50 mikron','62,5 mikron','125 mikron'],0,'125 mikron adalah diameter cladding.']];
+let qi=0,score=0,done=null;
+
+const thumb=[['Jaringan','wifi',2,'pink'],['Topologi','pc',3,'mint'],['Media','cab',4,'kuning'],['Peralatan','tool',6,'ungu']];
+const cards=(a)=>a.map(t=>`<button class="b c ${t[3]}" data-go="${t[2]}">${px(t[1],48)}<b class="f">${t[0]}</b></button>`).join('');
+const P=[
+{m:0,g:'1fr 230px/1fr',h:()=>`<div class="col" style="gap:8px"><h2 style="flex:none">DASHBOARD</h2>${banner('Perangkat Jaringan<br>&amp; Topologi','Tugas Sistem dan Jaringan Komputer','jalan')}<h3 style="flex:none">CONTENT</h3><div class="row" style="flex:none;height:130px">${cards(thumb)}<button class="b" style="flex:0 0 56px" data-go="1" aria-label="Lanjut">▶</button></div></div><div class="b c pink"><h2>MEMBER</h2>${px('tek',110)}${['Queena Faiha Maghfira','NIM: 707022600033','Kelas: REG-01'].map(x=>`<b>${x}</b>`).join('')}<p>Calon teknisi jaringan yang sedang belajar merapikan kabel dan konsep.</p></div>`,
+j:()=>$$('[data-k]').forEach(e=>{const k='pjt'+e.dataset.k;try{e.textContent=localStorage.getItem(k)||e.textContent}catch{}e.oninput=()=>{try{localStorage.setItem(k,e.textContent)}catch{}}})},
+{m:1,g:'1fr/1.2fr 1fr',h:()=>`<div class="b c sky">${city}<div style="position:relative;margin-bottom:90px"><h1>Tujuan Belajar</h1><p>Sebelum komputer bisa “ngobrol”, kita perlu tahu jalurnya, bentuknya, dan alatnya.</p></div></div><div class="row">${tujuan.map((t,i)=>`<button class="b c ${['pink','mint','kuning'][i]}">${px(['wifi','cab','globe'][i],70)}<h3>${t[0]}</h3></button>`).join('')}</div>`,
+j:()=>clicks('#p button.b',i=>pop(`<h2>${tujuan[i][0]}</h2><p>${tujuan[i][1]}</p>`))},
+{m:2,g:'1fr 1fr/1fr',h:()=>`<div class="row"><div class="b sky c" style="flex:2.4"><h1>Jenis Jaringan</h1><p>Berdasarkan medianya, koneksi bisa pakai kabel atau udara.</p>${px('globe',90)}</div><button class="b c ungu" id="tp">${px('pc',70)}<h3>Lihat Topologi</h3></button></div><div class="row">${[['Cabling','cab','pink'],['Wireless','wifi','mint'],['NIC','sw','kuning']].map(x=>`<button class="b c n ${x[2]}">${px(x[1],90)}<h3>${x[0]}</h3></button>`).join('')}</div>`,
+j:()=>{$('#tp').onclick=()=>go(3);clicks('.n',i=>pop([['Cabling','Koneksi antarkomputer dengan kabel sebagai penghubung: coaxial, twisted pair, atau fiber optic.'],['Wireless (Nirkabel)','Menghubungkan komputer tanpa kabel, misalnya Wi-Fi lewat gelombang radio.'],['Network Interface Card','NIC (LAN Card atau Ethernet Card) adalah antarmuka komputer ke jaringan. Tiap NIC punya alamat MAC.']].map(x=>`<h2>${x[0]}</h2><p>${x[1]}</p>`)[i]))}},
+{m:2,g:'1fr/200px 1fr',h:()=>btns(topo.map(t=>t[0]))+`<div class="b col" id="o"></div>`,
+j:()=>{const show=i=>{const [n,d,plus,min,N,E,info]=topo[i],ln=(a,b)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#0B4F9C" stroke-width="4"/>`;
+const e=i?E.split(' ').map(s=>ln(N[s[0]],N[s[1]])).join(''):ln([20,140],[430,140])+N.map(p=>ln(p,[p[0],140])).join('')+'<path d="M10 128h14v24H10zM426 128h14v24h-14z" fill="#132a4a"/>';
+$('#o').innerHTML=`<h2 style="flex:none">Topologi ${n}</h2><p style="flex:none">${d}</p><svg class="d" viewBox="0 0 450 280" style="min-height:0">${e}${N.map((p,k)=>`<g tabindex="0"><circle cx="${p[0]}" cy="${p[1]}" r="23" fill="${i==1&&!k?'#8E3FD6':'#FFE45C'}" stroke="#132a4a" stroke-width="3"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-weight="800" font-size="13" fill="${i==1&&!k?'#fff':'#132a4a'}">${i==1&&!k?'SW':'PC'}</text></g>`).join('')}</svg><p style="flex:none;text-align:center"><small>Klik node untuk info</small></p><div class="row" style="flex:none"><div class="b mint"><h3>Kelebihan</h3>${li(plus)}</div><div class="b pink"><h3>Kekurangan</h3>${li(min)}</div></div>`;
+$$('.d g').forEach(g=>g.onclick=()=>pop(`<h2>${n}</h2><p>${info}</p>`))};pick(show);$('#p .t').click()}},
+{m:3,g:'1fr/200px 1fr',h:()=>btns(media.map(x=>x[0]),'mint')+`<div class="col">${media.map((x,i)=>`<button class="b row ${['','pink','kuning',''][i]}" style="align-items:center"><span style="flex:0 0 80px">${px(x[1],60)}</span><span><h3>${x[0]}</h3>${x[2]}</span></button>`).join('')}</div>`,
+j:()=>{const d=i=>pop(`<h2>${media[i][0]}</h2>${li(media[i][3])}`);pick(d);clicks('#p button.row',d)}},
+{m:3,g:'1fr/200px 1fr',h:()=>btns(utp.map(x=>x[0]),'pink')+`<div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px">${utp.map(x=>`<button class="b c k ${x[1]}">${px('cab',80)}<h2>${x[0]}</h2><span>${x[2]}</span></button>`).join('')}</div>`,
+j:()=>{const d=i=>pop(`<h2>Kabel ${utp[i][0]}</h2>${utp[i][3]}`);pick(d);clicks('.k',d)}},
+{m:3,g:'1fr/200px 1fr 300px',h:()=>btns(alat.map(x=>x[0]))+`<div class="b c" id="o"></div><div class="col" id="g"></div>`,
+j:()=>{pick(i=>{const [n,a,b,d]=alat[i];$('#o').innerHTML=`<h1>${n}</h1><p style="font-size:20px">${d}</p>`;$('#g').innerHTML=`<button class="b c mint">${px(a,160)}<b>${n}</b></button><button class="b c pink">${px(b,130)}<b>Objek kerjanya</b></button>`;clicks('#g button',()=>pop(`<h2>${n}</h2><p>${d}</p>`))});$('#p .t').click()}},
+{m:3,g:'1fr/200px 1fr',h:()=>btns(step.map((x,i)=>i+1+'. '+x[0]),'mint')+`<div class="col"><div class="b c" id="o" style="border:14px solid #132a4a"></div><div class="row" style="flex:none"><button class="t kuning" id="play">▶ Putar semua langkah</button><label class="t pink" style="text-align:center;cursor:pointer">Pilih file video<input id="f" type="file" accept="video/*" hidden></label></div></div>`,
+j:()=>{const show=i=>$('#o').innerHTML=`${px(step[i][1],180)}<h1>${step[i][0]}</h1><p style="font-size:20px">${step[i][2]}</p>`;pick(show);$('#p .t').click();
+$('#play').onclick=()=>{clearInterval(timer);let i=0;const T=$$('#p .t[data-i]');T[0].click();timer=setInterval(()=>++i<4?T[i].click():clearInterval(timer),3000)};
+$('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;clearInterval(timer);$('#o').innerHTML='<video controls style="width:100%;height:100%;min-height:0"></video>';const v=$('video');v.onerror=()=>$('#o').textContent='Video tidak bisa diputar di sini. Pilih langkah di kiri untuk memakai ilustrasi.';v.src=URL.createObjectURL(f)}}},
+{m:4,g:'1fr 150px/1fr',h:()=>`<div class="col">${online.map((x,i)=>`<button class="b row o ${['pink','mint','kuning'][i]}" style="align-items:center"><h1 style="flex:0 0 90px">0${i+1}</h1><h3>${x[0]}</h3></button>`).join('')}</div><div class="row"><div class="b c" style="flex:0 0 220px">${px('globe',110)}</div><div class="b ungu c"><h3>Rangkuman</h3><p>Unggah, cari alamatnya, kirim permintaan, terima paket. Semua perangkat di materi ini ikut bekerja di sepanjang jalur.</p></div></div>`,
+j:()=>clicks('.o',i=>pop(`<h2>0${i+1}. ${online[i][0]}</h2><p>${online[i][1]}</p>`))},
+{m:5,g:'1fr/1fr',h:()=>`<div class="col" id="o"></div>`,
+j:()=>{const show=()=>{const o=$('#o');if(qi==quiz.length){o.innerHTML=`<div class="b c kuning">${px('tek',140)}<h1>Skor ${score*20}</h1><p>${score} dari 5 benar. ${score>3?'Mantap, siap jadi teknisi!':'Cek lagi materinya, lalu coba ulang.'}</p><button class="t" id="re">Ulangi kuis</button></div>`;$('#re').onclick=()=>{qi=score=0;done=null;show()};return}
+const [q,a,c,why]=quiz[qi];o.innerHTML=`<div class="b ungu" style="flex:1.3"><p>Soal ${qi+1} dari 5</p><h2>${q}</h2></div>${a.map((x,i)=>`<button class="b a" style="${done!=null&&i==c?'background:var(--mint)':done===i?'background:var(--pink)':''}"><b>${'ABCD'[i]}.</b> ${x}</button>`).join('')}<div class="row" style="align-items:center;min-height:50px"><b aria-live="polite">${done==null?'Pilih satu jawaban.':(done==c?'Benar! ':'Belum tepat. ')+why}</b>${done==null?'':'<button class="t kuning" id="nq" style="flex:0 0 170px">'+(qi<4?'Soal berikutnya':'Lihat skor')+'</button>'}</div>`;
+clicks('.a',i=>{if(done!=null)return;done=i;if(i==c)score++;show()});if($('#nq'))$('#nq').onclick=()=>{qi++;done=null;show()}};show()}},
+{m:6,g:'1fr 140px/1fr 250px',h:()=>`<div class="col" style="gap:8px"><h2 style="flex:none">DASHBOARD</h2>${banner('THANK YOU!','Ada pertanyaan? Yuk diskusi.')}</div><div class="b kuning"><h3>SUMMARY OUTLINE</h3>${li(['Jaringan: kabel dan nirkabel','Topologi: bus, star, ring, mesh','Media: coaxial, UTP, STP, fiber','Kabel: straight, crossover, rollover','Alat: crimping tool, tester, switch, router','Internet: DNS, TCP/IP, HTTPS'])}</div><div class="row" style="grid-column:1/-1">${cards([...thumb,['Online','globe',8,'']])}</div>`}
+];
+const menu=[['HOME',0],['TUJUAN',1],['JARINGAN',2],['KABEL',4],['ONLINE',8],['KUIS',9],['END',10]];
+let at=0,timer;
+$('nav').innerHTML=`<div class="av">${px('tek',52)}</div>`+menu.map(x=>`<button data-go="${x[1]}">${x[0]}</button>`).join('');
+function go(n){at=Math.max(0,Math.min(P.length-1,n));clearInterval(timer);close();const s=P[at],p=$('#p');p.style.gridTemplate=s.g;p.innerHTML=s.h();p.style.animation='none';p.offsetWidth;p.style.animation='';s.j&&s.j();
+$$('nav button').forEach((b,i)=>b.classList.toggle('on',i==s.m));$('#back').disabled=!at;$('#next').disabled=at==P.length-1;$('#no').textContent=`${at+1} / ${P.length}`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+$('#back').onclick=()=>go(at-1);$('#next').onclick=()=>go(at+1);$('#x').onclick=close;$('#m').onclick=e=>{if(e.target.id=='m')close()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape')close();if(e.target.isContentEditable||$('#m').style.display=='grid')return;if(e.key=='ArrowRight')go(at+1);if(e.key=='ArrowLeft')go(at-1);if(e.key=='Enter'&&e.target.closest('g'))e.target.closest('g').onclick()});
+const fit=()=>$('#s').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1280,innerHeight/720)})`;
+addEventListener('resize',fit);fit();go(0);
+</script></body></html>
